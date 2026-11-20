@@ -14,7 +14,8 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="תבשילי אמא מבשרת ציון — דרוש/ה עובד/ת פס + ערב, משרה מלאה או חצי משרה." />
   <meta name="theme-color" content="#0F0F0F" />
   <title>תבשילי אמא — דרוש/ה עובד/ת פס + ערב</title>
   <style>
@@ -80,8 +81,8 @@
 
     .badge {
       display: inline-block;
-      background: var(--accent);
-      color: var(--text);
+      background: var(--green);
+      color: #0F0F0F;
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -377,6 +378,49 @@
       font-size: 0.78rem;
       color: #444;
     }
+
+    .hero .job-type {
+      display: inline-block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 4px 16px;
+      margin-bottom: 14px;
+    }
+
+    input[type="tel"], input[type="email"] { direction: ltr; text-align: right; }
+    input[type="tel"]::placeholder, input[type="email"]::placeholder { text-align: right; }
+
+    img { max-width: 100%; }
+
+    /* ── RESPONSIVE ── */
+    .page {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @media (max-width: 359px) {
+      .conditions-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 0 28px; }
+    }
+
+    @media (min-width: 768px) {
+      .page { max-width: 760px; padding-left: 32px; padding-right: 32px; }
+      .divider { margin: 0; }
+      .hero { padding: 64px 0 52px; }
+      .hero-logo { width: 170px; }
+      .hero .tagline { max-width: 460px; font-size: 1.1rem; }
+      .section { padding: 44px 0; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+      .two-col > .divider { display: none; }
+      .conditions-grid { grid-template-columns: repeat(4, 1fr); }
+      .form-section { padding: 44px 0 52px; }
+      #application-form, .form-success, .form-tagline { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .form-tagline { margin-top: -14px; }
+    }
   </style>
 </head>
 <body>
@@ -388,11 +432,13 @@
       <span class="badge">משרה פתוחה</span>
       <h1>תבשילי אמא</h1>
       <p class="subtitle">עובד/ת פס + ערב — מבשרת ציון</p>
+      <p class="job-type">משרה מלאה או חצי משרה</p>
       <p class="tagline">מסעדה משפחתית עם 20 שנה. מחפשים אחד שיצמח איתנו.</p>
     </section>
 
     <div class="divider"></div>
 
+    <div class="two-col">
     <!-- ── מה העבודה ── -->
     <section class="section">
       <h2 class="section-title">מה העבודה?</h2>
@@ -401,7 +447,7 @@
         <li><span class="check-icon">✅</span><span>הרכבת מנות וגביה</span></li>
         <li><span class="check-icon">✅</span><span>ניהול הזמנות וולט בשעות השיא</span></li>
         <li><span class="check-icon">✅</span><span>סיוע בהכנות ובסידור הפס</span></li>
-        <li><span class="check-icon">✅</span><span>בהמשך — ניהול משמרת ערב עצמאית (18:00–23:00)</span></li>
+        <li><span class="check-icon">✅</span><span>בהמשך — ניהול משמרת ערב עצמאית (<bdi dir="ltr">18:00–23:00</bdi>)</span></li>
       </ul>
     </section>
 
@@ -420,14 +466,15 @@
     </section>
 
     <div class="divider"></div>
+    </div>
 
     <!-- ── תנאים ── -->
     <section class="section">
       <h2 class="section-title">מה מציעים?</h2>
       <div class="conditions-grid">
         <div class="condition-card">
-          <span class="cond-value">50–55 ₪ לשעה</span>
-          <span class="cond-label">שכר תחרותי</span>
+          <span class="cond-value">משרה מלאה או חצי</span>
+          <span class="cond-label">בהתאם לזמינות שלך</span>
         </div>
         <div class="condition-card">
           <span class="cond-value">ארוחת צוות</span>
@@ -456,12 +503,12 @@
 
         <div class="form-group">
           <label for="name">שם מלא</label>
-          <input type="text" id="name" name="name" required placeholder="ישראל ישראלי" />
+          <input type="text" id="name" name="name" autocomplete="name" required placeholder="ישראל ישראלי" />
         </div>
 
         <div class="form-group">
           <label for="phone">מספר טלפון</label>
-          <input type="tel" id="phone" name="phone" required placeholder="050-0000000" />
+          <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="050-0000000" />
         </div>
 
         <div class="form-group">
@@ -477,7 +524,7 @@
 
         <div class="form-group">
           <label for="email">כתובת מייל</label>
-          <input type="email" id="email" name="_replyto" required placeholder="your@email.com" />
+          <input type="email" id="email" name="_replyto" inputmode="email" autocomplete="email" required placeholder="your@email.com" />
         </div>
 
         <div class="form-group">
