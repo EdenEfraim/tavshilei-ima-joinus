@@ -107,6 +107,12 @@
       font-weight: 500;
     }
 
+    .hero .hero-location {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
     .hero .tagline {
       font-size: 1rem;
       color: var(--text);
@@ -430,8 +436,9 @@
     <section class="hero">
       <img src="./logo.png" alt="לוגו תבשילי אמא" class="hero-logo" />
       <span class="badge">משרה פתוחה</span>
-      <h1>תבשילי אמא</h1>
-      <p class="subtitle">עובד/ת פס ווולט — מבשרת ציון</p>
+      <h1>תבשילי אמא<br />רוצה אותכם.ן</h1>
+      <p class="subtitle">תפקיד: עובד/ת פס ווולט</p>
+      <p class="hero-location">📍 מצפה הבירה 1, מבשרת ציון</p>
       <p class="job-type">משרה מלאה או חצי משרה</p>
       <p class="tagline">מסעדה משפחתית עם 20 שנה. מחפשים אחד שיצמח איתנו.</p>
     </section>
@@ -495,7 +502,7 @@
 
     <!-- ── FORM ── -->
     <section class="form-section">
-      <h2 class="section-title">רוצה להצטרף?</h2>
+      <h2 class="section-title">נשמח שתצטרפו!</h2>
       <p class="form-tagline">שמחים שהגעת עד לכאן 🤍 רק כמה פרטים ואנחנו חוזרים אליך בהקדם.</p>
 
       <form id="application-form" action="https://formspree.io/f/xkokrnoq" method="POST" novalidate>
@@ -520,11 +527,6 @@
             <option value="ערב">ערב</option>
             <option value="גמיש">גמיש</option>
           </select>
-        </div>
-
-        <div class="form-group">
-          <label for="email">כתובת מייל</label>
-          <input type="email" id="email" name="_replyto" inputmode="email" autocomplete="email" required placeholder="your@email.com" />
         </div>
 
         <div class="form-group">
@@ -576,10 +578,6 @@
       return /^05\d{8}$/.test(digits);
     }
 
-    function validateEmail(val) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-    }
-
     function setFieldError(id, hasError) {
       const el = document.getElementById(id);
       el.style.borderColor = hasError ? 'var(--red)' : '';
@@ -591,11 +589,10 @@
 
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim();
       const availability = document.getElementById('availability').value;
 
       // Reset field highlights
-      ['name', 'phone', 'email'].forEach(id => setFieldError(id, false));
+      ['name', 'phone'].forEach(id => setFieldError(id, false));
 
       let valid = true;
 
@@ -606,10 +603,6 @@
       } else if (!validatePhone(phone)) {
         setFieldError('phone', true);
         showError('מספר הנייד אינו תקין — יש להזין 10 ספרות המתחילות ב-05 (לדוגמה: 0521234567)');
-        valid = false;
-      } else if (!email || !validateEmail(email)) {
-        setFieldError('email', true);
-        showError(!email ? 'נא להזין כתובת מייל' : 'כתובת המייל אינה תקינה — יש להזין כתובת בפורמט name@example.com');
         valid = false;
       }
 
@@ -640,7 +633,7 @@
     });
 
     // Clear field error on input
-    ['name', 'phone', 'email'].forEach(id => {
+    ['name', 'phone'].forEach(id => {
       document.getElementById(id).addEventListener('input', function () {
         setFieldError(id, false);
         formError.style.display = 'none';
